@@ -35,13 +35,23 @@ you can download the PuTTY from,
 
 Please follow the below steps...
 
+## New Limitations
+1. Since Bewer version v3, acme.sh uses Zerossl as the default Certificate Authority (CA). Account registration (one-time) is required before one can issue new certs. 
+  - To change default CA please follow Link:- https://github.com/acmesh-official/acme.sh/wiki/Change-default-CA-to-ZeroSSL
+  - After Installation to switch letsencrypt as a default CA, as previous, Please use the below command..
+    ```bash
+     acme.sh --set-default-ca --server letsencrypt
+    ```
+
+
 ## 1. Download "acme.sh" from git to your server and  Install from git.
- Run below comments from root folder after login using **PuTTY**
+ Run below comments from root folder after login using **PuTTY** or in Cpanel Terminal, 
 
 ```bash
 git clone https://github.com/Open-Web-Development/acme.sh.git
 cd ./acme.sh
 ./acme.sh --install
+acme.sh --set-default-ca --server letsencrypt
 ```
 
 >> Above Git repo is the one Forked in this Organization, You can go with the original one also, I did the same to avoid any auto-update.. 
@@ -52,8 +62,7 @@ The installer will perform 3 actions:
 All certs will be placed in this folder too.
 2. Create alias for: `acme.sh=~/.acme.sh/acme.sh`.
 3. Create a daily cron job to check and renew the certs if needed. It could be better if you can set it for 1 Day...
-
-
+4. Here I also set Default CA as letsencrypt one.
 
 
 
@@ -65,11 +74,12 @@ Trigger following command, such that Let's Encrypt shall issue an SSL certificat
 3. Here I am using **Webroot mode** , for other options please refer to Link:- https://github.com/acmesh-official/acme.sh/wiki/How-to-issue-a-cert
 4. The parameter after **-w** option is the webroot folder where you host your website files. You *MUST have write access* to this folder.
 5. The certs shall be placed in `~/.acme.sh/example.com/ ` folder ( newly created)
+6. using --Forec to regenerate again if you already generate one a short while ago (Optional)...
 
 6. **MUST Close the putty and reopen if you do not do so will get an error.** 
 
 ```bash
- acme.sh --issue -d example.com -d www.example.com -w /home/example/public_html
+ acme.sh --force --issue -d example.com -d www.example.com -w /home/example/public_html
 ```
 
 
@@ -95,6 +105,15 @@ acme.sh --install-cert -d example.com \
 > I Checked after 6 Months and found ** Certificate shall not renew in GoDaddy but understanding ( I am Not remembering) Maybe the above comment helped to create a **Cron Job**. If Not Please create one And Look like the one mentioned below, This help in generating the key every month, and we just needs to copy the same as mentioned below section...
 
 ![Cron Job](https://github.com/Open-Web-Development/Web_Wiki/blob/main/acme_Wiki/Cron%20Job.png)
+
+
+## 4. Add Cron Job to Regenerate Certificate
+1. I have observed the **Cron Job** mentioned above shall generate the certificate only once it gets expired...
+2. So that means you need to generate the same manually if you want to update your website.  
+3. So I created below **Cron Job** to Generate the certificate every month... using the bellow command...
+```bash
+cd acme.sh/ ; acme.sh --force --issue -d example.com -d www.example.com -w /home/example/public_html
+```
 
 ## 4. Add certificate Manually using cPanel.
 1. This stem most probably needs to be repeated after 60 Days, Because in GoDaddy at present step 3 used to fail...
