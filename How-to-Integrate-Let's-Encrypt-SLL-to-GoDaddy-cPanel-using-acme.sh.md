@@ -112,8 +112,10 @@ acme.sh --install-cert -d example.com \
 2. So that means you need to generate the same manually if you want to update your website.  
 3. So I created below **Cron Job** to Generate the certificate every month... using the bellow command...
 ```bash
-cd acme.sh/ ; acme.sh --force --issue -d example.com -d www.example.com -w /home/example/public_html
+cd "/home/example/.acme.sh/"  ; acme.sh --force --issue -d example.com -d www.example.com -w /home/example/public_html
 ```
+4. Select the option as shown below for your website accordingly..
+![Cron Job](https://github.com/Open-Web-Development/Web_Wiki/blob/main/acme_Wiki/Cron%20Job%20for%20Certificate%20Regen.png)
 
 ## 4. Add certificate Manually using cPanel.
 1. This stem most probably needs to be repeated after 60 Days, Because in GoDaddy at present step 3 used to fail...
